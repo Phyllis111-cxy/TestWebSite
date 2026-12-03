@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="description" content="Morrow 慢慢，给情绪一个被看见的空间。记录心情，发现触发因素，找到温柔的自我照顾方式。" />
+  <title>Morrow 慢慢 · 情绪日记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Morrow 首页"><span class="brand-mark">m</span><span>Morrow<span class="brand-cn">慢慢</span></span></a>
+      <div class="side-label">你的空间</div>
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="today"><span class="nav-icon">◷</span>今天</button>
+        <button class="nav-item" data-view="insights"><span class="nav-icon">✳</span>情绪回顾</button>
+        <button class="nav-item" data-view="care"><span class="nav-icon">♡</span>自我关怀</button>
+      </nav>
+      <div class="sidebar-note"><span class="note-spark">✳</span><p>你不需要立刻好起来。<br />先从听见自己开始。</p><small>给自己一点时间</small></div>
+      <div class="sidebar-foot"><span class="privacy-dot"></span>日记只保存在这台设备</div>
+    </aside>
+
+    <main class="main-area" id="top">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">m</span> Morrow <span class="brand-cn">慢慢</span></div><span class="today-date" id="todayDate"></span><button class="avatar" aria-label="你的空间">P</button></header>
+
+      <section class="view active" id="view-today">
+        <div class="welcome-row"><div><p class="eyebrow">A MOMENT FOR YOU</p><h1>嗨，今天的你感觉怎么样？</h1><p class="subheading">不用整理好心情再来。此刻的感受，就值得被认真对待。</p></div><div class="sun-illustration" aria-hidden="true"><span>☼</span><i></i></div></div>
+
+        <div class="dashboard-grid">
+          <section class="card checkin-card">
+            <div class="card-heading"><div><span class="step-label">01 · CHECK IN</span><h2>给此刻的情绪一个名字</h2></div><span class="soft-icon">☁</span></div>
+            <div class="mood-options" role="group" aria-label="选择此刻情绪">
+              <button class="mood-option" data-mood="平静" data-tone="calm"><span>☀️</span><b>平静</b></button>
+              <button class="mood-option" data-mood="开心" data-tone="happy"><span>🌼</span><b>开心</b></button>
+              <button class="mood-option" data-mood="疲惫" data-tone="tired"><span>🌙</span><b>疲惫</b></button>
+              <button class="mood-option" data-mood="焦虑" data-tone="anxious"><span>🌧️</span><b>焦虑</b></button>
+              <button class="mood-option" data-mood="低落" data-tone="low"><span>🌫️</span><b>低落</b></button>
+              <button class="mood-option" data-mood="烦躁" data-tone="irritated"><span>🌋</span><b>烦躁</b></button>
+            </div>
+            <div class="intensity-row"><label for="intensity">感受有多强烈？</label><div class="range-wrap"><span>一点点</span><input id="intensity" type="range" min="1" max="5" value="3" /><span>很强烈</span></div><span class="intensity-value" id="intensityValue">3</span></div>
+            <div class="divider"></div>
+            <div class="card-heading journal-heading"><div><span class="step-label">02 · WRITE IT OUT</span><h2>愿意的话，写下发生了什么</h2></div><span class="optional-label">可选</span></div>
+            <div class="prompt-chips"><button>今天有什么时刻留在你心里？</button><button>身体现在有什么感觉？</button></div>
+            <textarea id="journalText" maxlength="600" placeholder="从一个词、一句话开始也可以……"></textarea>
+            <div class="journal-footer"><span id="charCount">0 / 600</span><div class="trigger-wrap"><label for="triggerSelect">可能的触发因素</label><select id="triggerSelect"><option value="">选择一个（可选）</option><option>学业 / 工作</option><option>人际关系</option><option>休息不足</option><option>对自己的期待</option><option>生活变化</option><option>说不清楚</option></select></div></div>
+            <button class="primary-button" id="saveEntry"><span>保存这次记录</span><span>→</span></button>
+            <p class="save-feedback" id="saveFeedback" aria-live="polite"></p>
+          </section>
+
+          <div class="right-column">
+            <section class="card care-card">
+              <div class="card-heading"><div><span class="step-label">A LITTLE CARE</span><h2>给自己一个小小的支持</h2></div><span class="soft-icon heart">♡</span></div>
+              <p class="care-intro" id="careIntro">不必解决所有事情。选一件现在做得到的小事吧。</p>
+              <div class="care-list">
+                <button class="care-item" data-care="breathing"><span class="care-emoji breathing-emoji">◌</span><span><b>做一次慢呼吸</b><small>1 分钟 · 让身体慢下来</small></span><span class="care-arrow">↗</span></button>
+                <button class="care-item" data-care="music"><span class="care-emoji music-emoji">♫</span><span><b>听一段安静的音乐</b><small>3 分钟 · 给思绪一点空隙</small></span><span class="care-arrow">↗</span></button>
+                <button class="care-item" data-care="movement"><span class="care-emoji move-emoji">↗</span><span><b>离开座位走一走</b><small>5 分钟 · 轻轻活动一下</small></span><span class="care-arrow">↗</span></button>
+              </div>
+              <div class="gentle-reminder"><span>✦</span><p>休息不是奖励，<br />是你本来就可以拥有的东西。</p></div>
+            </section>
+            <section class="card week-card"><div class="card-heading"><div><span class="step-label">YOUR WEEK</span><h2>这一周的心情</h2></div><button class="text-button" data-view="insights">查看回顾 →</button></div><div class="week-chart" id="weekChart" aria-label="最近七天情绪记录"></div><div class="week-legend"><span><i class="legend-dot"></i>记录一天，就是照顾自己一天</span></div></section>
+          </div>
+        </div>
+        <section class="recent-section"><div class="section-title"><div><span class="step-label">YOUR NOTES</span><h2>最近的记录</h2></div><button class="text-button" data-view="insights">全部记录 →</button></div><div class="entries-list" id="recentEntries"></div></section>
+        <footer class="page-footer">Morrow 不是诊断工具，而是一个陪你留意自己的小空间。<a href="#support" id="supportLink">需要更多支持？</a></footer>
+      </section>
+
+      <section class="view" id="view-insights">
+        <div class="view-heading"><p class="eyebrow">A GENTLE LOOK BACK</p><h1>情绪回顾</h1><p class="subheading">不是为了给情绪打分，而是慢慢看见它想告诉你的事。</p></div>
+        <div class="insight-top-grid"><section class="card insight-card"><span class="step-label">近 7 天情绪趋势</span><div class="large-chart" id="largeChart"></div><div class="week-legend"><span><i class="legend-dot"></i>每一次记录都算数</span></div></section><section class="card insight-card"><span class="step-label">你记录最多的感受</span><div id="moodSummary" class="mood-summary"></div></section></div>
+        <section class="card trigger-card"><span class="step-label">留意到的线索</span><h2>情绪有时和生活里的事情连在一起</h2><p class="subheading">这些只是帮助你观察的线索，不是结论。</p><div id="triggerSummary" class="trigger-summary"></div></section>
+        <div class="section-title history-title"><div><span class="step-label">YOUR JOURNAL</span><h2>所有记录</h2></div><span class="entries-count" id="entriesCount"></span></div><div id="allEntries" class="all-entries"></div>
+      </section>
+
+      <section class="view" id="view-care">
+        <div class="view-heading"><p class="eyebrow">SMALL THINGS, SOFTLY</p><h1>给自己的关怀</h1><p class="subheading">挑一个你现在愿意试试的小动作。做一点点，也很好。</p></div>
+        <div class="care-library-grid">
+          <article class="card care-library-card"><span class="library-emoji breathing-emoji">◌</span><span class="step-label">01 · 1 MINUTE</span><h2>呼吸一下</h2><p>跟着圆点的节奏吸气、呼气。不需要做得完美，只要陪自己一分钟。</p><button class="outline-button" data-care="breathing">开始 1 分钟练习 <span>→</span></button></article>
+          <article class="card care-library-card"><span class="library-emoji music-emoji">♫</span><span class="step-label">02 · 3 MINUTES</span><h2>听听此刻</h2><p>找一段熟悉、舒服的音乐。把注意力放在旋律上，让思绪暂时有个落脚点。</p><a class="outline-button" href="https://www.youtube.com/results?search_query=peaceful+piano+music+3+minutes" target="_blank" rel="noreferrer">找一段轻柔音乐 <span>↗</span></a></article>
+          <article class="card care-library-card"><span class="library-emoji move-emoji">↗</span><span class="step-label">03 · 5 MINUTES</span><h2>让身体动一动</h2><p>伸展肩膀、走到窗边，或在房间里慢慢走一圈。运动不必有目标。</p><button class="outline-button" data-care="movement">开始 5 分钟散步 <span>→</span></button></article>
+        </div>
+        <section class="card care-note"><span>♡</span><div><h2>如果这些感受持续影响你的生活</h2><p>和信任的人聊聊，或联系学校的心理咨询中心，都是值得考虑的下一步。寻求支持不代表你不够坚强。</p><a href="#support" id="supportLink2">查看求助资源 →</a></div></section>
+      </section>
+    </main>
+    <nav class="mobile-nav" aria-label="底部导航"><button class="active" data-view="today"><span>◷</span>今天</button><button data-view="insights"><span>✳</span>回顾</button><button data-view="care"><span>♡</span>关怀</button></nav>
+  </div>
+
+  <dialog id="careDialog" class="care-dialog"><button class="dialog-close" id="closeDialog" aria-label="关闭">×</button><div class="dialog-symbol" id="dialogSymbol">◌</div><p class="step-label" id="dialogKicker">TAKE A BREATH</p><h2 id="dialogTitle">跟着节奏呼吸</h2><p class="dialog-copy" id="dialogCopy">让肩膀松一点。你只需要待在这里。</p><div class="breath-orb" id="breathOrb"><span id="breathText">准备好了吗？</span></div><div class="dialog-timer" id="dialogTimer">01:00</div><button class="primary-button dialog-action" id="dialogAction">开始练习 <span>→</span></button></dialog>
+  <dialog id="supportDialog" class="care-dialog support-dialog"><button class="dialog-close" id="closeSupport" aria-label="关闭">×</button><div class="dialog-symbol">♡</div><p class="step-label">YOU DESERVE SUPPORT</p><h2>你不必一个人面对</h2><p class="dialog-copy">如果你在美国，988 自杀与危机生命线提供全天候免费、保密的支持。拨打或短信 <b>988</b>，也可以访问 <a href="https://988lifeline.org/" target="_blank" rel="noreferrer">988lifeline.org</a>。如有立即危险，请拨打 911。</p><p class="dialog-copy">你也可以联系学校的心理咨询中心，或找一位你信任的人陪在身边。</p><button class="outline-button" id="closeSupportButton">知道了</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
